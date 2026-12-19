@@ -38,6 +38,7 @@ pub struct GamePlugin;
 
 impl Plugin for GamePlugin {
     fn build(&self, app: &mut App) {
+        app.add_plugins(jackdaw_runtime::JackdawPlugin);
         app.init_state::<GameState>()
             .add_plugins((LoadingPlugin, MenuPlugin, GameplayPlugin));
 

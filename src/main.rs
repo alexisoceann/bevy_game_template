@@ -12,10 +12,7 @@ use std::io::Cursor;
 use winit::window::Icon;
 
 fn main() {
-    App::new()
-        .insert_resource(ClearColor(Color::linear_rgb(0.4, 0.4, 0.4)))
-        .add_plugins(
-            DefaultPlugins
+    let default_plugins = DefaultPlugins
                 .set(WindowPlugin {
                     primary_window: Some(Window {
                         title: "Bevy game".to_string(), // ToDo
@@ -31,7 +28,13 @@ fn main() {
                 .set(AssetPlugin {
                     meta_check: AssetMetaCheck::Never,
                     ..default()
-                }),
+                });
+    let default_plugins = jackdaw_runtime::maybe_windowless(default_plugins);
+
+    App::new()
+        .insert_resource(ClearColor(Color::linear_rgb(0.4, 0.4, 0.4)))
+        .add_plugins(
+            default_plugins,
         )
         .add_plugins(GamePlugin)
         .add_systems(Startup, set_window_icon)
@@ -45,7 +48,7 @@ fn set_window_icon(
 ) -> Result {
     WINIT_WINDOWS.with_borrow(|windows| {
         let Some(primary) = windows.get_window(*primary_window) else {
-            return Err(BevyError::from("No primary window!"));
+            return Ok(());
         };
         let icon_buf = Cursor::new(include_bytes!(
             "../build/macos/AppIcon.iconset/icon_256x256.png"
