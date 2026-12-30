@@ -1,0 +1,97 @@
+/*
+ * Styles for every menu screen (attached in `menu_screen` in src/ui/menus/mod.rs).
+ * Save this file while the game runs and the changes show up immediately.
+ *
+ * Selectors you can use:
+ *   #Name        a node named in a bsn! scene (#UiRoot, #Panel, #Title, #Column)
+ *   button       widgets::button and widgets::choice
+ *   .choice      widgets::choice only
+ *   checkbox     widgets::checkbox, with .tick for its box
+ *   text         any text
+ *   :hover :active :checked
+ */
+
+:root {
+  color: #e6e6e6; /* text color, inherited by everything below */
+  font-size: 20px;
+  background-color: oklch(51.1% 0.096 186.391);
+}
+
+/* ---------- Layout pieces from the scenes ---------- */
+
+#Title {
+  font-size: 48px;
+  margin-bottom: 1rem;
+}
+
+#Column {
+  translate: 0 0; /* baseline for the slide-in animation */
+  animation: slide-in 0.3s ease-out both;
+}
+
+.row {
+  flex-direction: row;
+  column-gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+/* ---------- Buttons ---------- */
+
+button {
+  min-width: 10rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  background-color: rgb(20% 20% 22%);
+  scale: 1; /* baseline so flair can animate back from :hover */
+  transition: background-color 0.15s, scale 0.15s;
+
+  &:hover {
+    background-color: rgb(30% 30% 33%);
+    scale: 1.03;
+  }
+
+  &:active {
+    scale: 0.97;
+  }
+}
+
+/* Options where one is picked, like difficulty */
+button.choice {
+  min-width: 5rem;
+  justify-content: center;
+
+  &:checked {
+    background-color: rgb(30% 45% 70%);
+  }
+}
+
+/* ---------- Checkbox ---------- */
+
+checkbox {
+  flex-direction: row;
+  align-items: center;
+  column-gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.tick {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid #e6e6e6;
+  border-radius: 3px;
+}
+
+checkbox:checked .tick {
+  background-color: #e6e6e6;
+}
+
+checkbox:hover .tick {
+  border-color: #ffffff;
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes slide-in {
+  from { translate: -15% 0; }
+  to   { translate: 0 0; }
+}

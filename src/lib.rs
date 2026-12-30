@@ -2,11 +2,11 @@
 
 mod gameplay;
 mod loading;
-mod menu;
+mod ui;
 
 use crate::gameplay::GameplayPlugin;
 use crate::loading::LoadingPlugin;
-use crate::menu::MenuPlugin;
+use crate::ui::UiPlugin;
 
 use bevy::app::App;
 #[cfg(debug_assertions)]
@@ -34,13 +34,45 @@ enum GameResult {
     Lost,
 }
 
+// Choices the player makes on the play setup screen before a round starts.
+// Gameplay can read this resource once it has options to react to.
+#[derive(Resource, Default, Clone, Copy, Debug)]
+struct GameOptions {
+    difficulty: Difficulty,
+}
+
+#[derive(Default, Clone, Copy, Eq, PartialEq, Debug)]
+enum Difficulty {
+    Easy,
+    #[default]
+    Normal,
+    Hard,
+}
+
+impl Difficulty {
+    const ALL: [Difficulty; 3] = [Difficulty::Easy, Difficulty::Normal, Difficulty::Hard];
+
+    fn label(self) -> &'static str {
+        match self {
+            Difficulty::Easy => "Easy",
+            Difficulty::Normal => "Normal",
+            Difficulty::Hard => "Hard",
+        }
+    }
+}
+
 pub struct GamePlugin;
 
 impl Plugin for GamePlugin {
     fn build(&self, app: &mut App) {
         app.add_plugins(jackdaw_runtime::JackdawPlugin);
         app.init_state::<GameState>()
-            .add_plugins((LoadingPlugin, MenuPlugin, GameplayPlugin));
+            .init_resource::<GameOptions>()
+            .add_plugins((
+                LoadingPlugin,
+                UiPlugin,
+                GameplayPlugin
+            ));
 
         #[cfg(debug_assertions)]
         {
